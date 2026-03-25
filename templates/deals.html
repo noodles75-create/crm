@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Trattative{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Trattative</h2>
+    <a href="{{ url_for('deal_new') }}" class="btn btn-success"><i class="bi bi-plus-lg"></i> Nuova Trattativa</a>
+</div>
+
+<div class="mb-3 d-flex gap-2 flex-wrap">
+    <a href="{{ url_for('deals_list') }}" class="btn btn-sm {{ 'btn-primary' if not stage else 'btn-outline-primary' }}">Tutte</a>
+    {% set stages = [("lead", "Lead"), ("qualified", "Qualificato"), ("proposal", "Proposta"), ("negotiation", "Negoziazione"), ("won", "Vinto"), ("lost", "Perso")] %}
+    {% for key, label in stages %}
+    <a href="{{ url_for('deals_list', stage=key) }}" class="btn btn-sm {{ 'btn-primary' if stage == key else 'btn-outline-primary' }}">{{ label }}</a>
+    {% endfor %}
+</div>
+
+<form class="mb-3" method="get">
+    {% if stage %}<input type="hidden" name="stage" value="{{ stage }}">{% endif %}
+    <div class="input-group">
+        <input type="text" name="q" class="form-control" placeholder="Cerca trattative..." value="{{ q }}">
+        <button class="btn btn-outline-primary" type="submit"><i class="bi bi-search"></i></button>
+    </div>
+</form>
+
+<div class="table-responsive">
+    <table class="table table-hover">
+        <thead class="table-light">
+            <tr><th>Titolo</th><th>Valore</th><th>Stato</th><th>Azienda</th><th>Contatto</th><th>Chiusura Prevista</th><th></th></tr>
+        </thead>
+        <tbody>
+            {% for d in deals %}
+            <tr>
+                <td><a href="{{ url_for('deal_detail', id=d.id) }}">{{ d.title }}</a></td>
+                <td>&euro; {{ "%.2f"|format(d.value) }}</td>
+                <td><span class="badge bg-secondary">{{ d.stage }}</span></td>
+                <td>{{ d.company_name or "—" }}</td>
+                <td>{% if d.first_name %}{{ d.first_name }} {{ d.last_name }}{% else %}—{% endif %}</td>
+                <td>{{ d.expected_close_date or "—" }}</td>
+                <td>
+                    <a href="{{ url_for('deal_edit', id=d.id) }}" class="btn btn-sm btn-outline-primary"><i class="bi bi-pencil"></i></a>
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="7" class="text-muted text-center">Nessuna trattativa trovata.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

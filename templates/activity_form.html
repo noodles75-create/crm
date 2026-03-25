@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Nuova Attività{% endblock %}
+{% block content %}
+<h2>Nuova Attività</h2>
+<form method="post" class="mt-3">
+    <div class="row g-3">
+        <div class="col-md-4">
+            <label class="form-label">Tipo *</label>
+            <select name="type" class="form-select" required>
+                <option value="chiamata">Chiamata</option>
+                <option value="email">Email</option>
+                <option value="riunione">Riunione</option>
+                <option value="nota">Nota</option>
+                <option value="compito">Compito</option>
+            </select>
+        </div>
+        <div class="col-md-8">
+            <label class="form-label">Oggetto *</label>
+            <input type="text" name="subject" class="form-control" required value="{{ activity.subject if activity else '' }}">
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">Contatto</label>
+            <select name="contact_id" class="form-select">
+                <option value="">— Nessuno —</option>
+                {% for ct in contacts %}
+                <option value="{{ ct.id }}">{{ ct.first_name }} {{ ct.last_name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">Trattativa</label>
+            <select name="deal_id" class="form-select">
+                <option value="">— Nessuna —</option>
+                {% for d in deals %}
+                <option value="{{ d.id }}">{{ d.title }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">Data Scadenza</label>
+            <input type="date" name="due_date" class="form-control" value="{{ activity.due_date if activity else '' }}">
+        </div>
+        <div class="col-12">
+            <label class="form-label">Descrizione</label>
+            <textarea name="description" class="form-control" rows="3">{{ activity.description if activity else '' }}</textarea>
+        </div>
+    </div>
+    <div class="mt-3">
+        <button type="submit" class="btn btn-primary">Salva</button>
+        <a href="{{ url_for('activities_list') }}" class="btn btn-secondary">Annulla</a>
+    </div>
+</form>
+{% endblock %}

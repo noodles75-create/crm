@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}{{ "Modifica" if company else "Nuova" }} Azienda{% endblock %}
+{% block content %}
+<h2>{{ "Modifica" if company else "Nuova" }} Azienda</h2>
+<form method="post" class="mt-3">
+    <div class="row g-3">
+        <div class="col-md-6">
+            <label class="form-label">Nome *</label>
+            <input type="text" name="name" class="form-control" required value="{{ company.name if company else '' }}">
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">Settore</label>
+            <input type="text" name="industry" class="form-control" value="{{ company.industry if company else '' }}">
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">Sito Web</label>
+            <input type="text" name="website" class="form-control" value="{{ company.website if company else '' }}">
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">Telefono</label>
+            <input type="text" name="phone" class="form-control" value="{{ company.phone if company else '' }}">
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">Email</label>
+            <input type="email" name="email" class="form-control" value="{{ company.email if company else '' }}">
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">Indirizzo</label>
+            <input type="text" name="address" class="form-control" value="{{ company.address if company else '' }}">
+        </div>
+        <div class="col-12">
+            <label class="form-label">Note</label>
+            <textarea name="notes" class="form-control" rows="3">{{ company.notes if company else '' }}</textarea>
+        </div>
+    </div>
+    <div class="mt-3">
+        <button type="submit" class="btn btn-primary">Salva</button>
+        <a href="{{ url_for('companies_list') }}" class="btn btn-secondary">Annulla</a>
+    </div>
+</form>
+{% endblock %}

@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h2 class="mb-4">Dashboard</h2>
+
+<div class="row mb-4">
+    <div class="col-md">
+        <div class="card text-bg-primary">
+            <div class="card-body">
+                <h6 class="card-title"><i class="bi bi-people"></i> Contatti</h6>
+                <h2>{{ stats.contacts }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md">
+        <div class="card text-bg-info">
+            <div class="card-body">
+                <h6 class="card-title"><i class="bi bi-buildings"></i> Aziende</h6>
+                <h2>{{ stats.companies }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md">
+        <div class="card text-bg-success">
+            <div class="card-body">
+                <h6 class="card-title"><i class="bi bi-currency-euro"></i> Trattative Aperte</h6>
+                <h2>{{ stats.deals_open }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md">
+        <div class="card text-bg-warning">
+            <div class="card-body">
+                <h6 class="card-title"><i class="bi bi-cash-stack"></i> Valore Pipeline</h6>
+                <h2>&euro; {{ "%.2f"|format(stats.deals_value) }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md">
+        <div class="card text-bg-danger">
+            <div class="card-body">
+                <h6 class="card-title"><i class="bi bi-check2-square"></i> Attività in Sospeso</h6>
+                <h2>{{ stats.activities_pending }}</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h4 class="mb-3">Pipeline Trattative</h4>
+<div class="row mb-4">
+    {% set stages = [("lead", "Lead", "secondary"), ("qualified", "Qualificato", "info"), ("proposal", "Proposta", "primary"), ("negotiation", "Negoziazione", "warning"), ("won", "Vinto", "success"), ("lost", "Perso", "danger")] %}
+    {% for key, label, color in stages %}
+    <div class="col-md-2">
+        <div class="card border-{{ color }}">
+            <div class="card-header bg-{{ color }} text-white text-center">{{ label }}</div>
+            <div class="card-body text-center">
+                <h3>{{ pipeline[key].count }}</h3>
+                <small class="text-muted">&euro; {{ "%.0f"|format(pipeline[key].total) }}</small>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <strong>Ultime Trattative</strong>
+                <a href="{{ url_for('deal_new') }}" class="btn btn-sm btn-success">+ Nuova</a>
+            </div>
+            <div class="list-group list-group-flush">
+                {% for deal in recent_deals %}
+                <a href="{{ url_for('deal_detail', id=deal.id) }}" class="list-group-item list-group-item-action">
+                    <div class="d-flex justify-content-between">
+                        <strong>{{ deal.title }}</strong>
+                        <span class="badge bg-secondary">{{ deal.stage }}</span>
+                    </div>
+                    <small class="text-muted">{{ deal.company_name or "—" }} | &euro; {{ "%.2f"|format(deal.value) }}</small>
+                </a>
+                {% else %}
+                <div class="list-group-item text-muted">Nessuna trattativa.</div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <strong>Attività in Scadenza</strong>
+                <a href="{{ url_for('activity_new') }}" class="btn btn-sm btn-success">+ Nuova</a>
+            </div>
+            <div class="list-group list-group-flush">
+                {% for act in recent_activities %}
+                <div class="list-group-item">
+                    <div class="d-flex justify-content-between">
+                        <strong>{{ act.subject }}</strong>
+                        <span class="badge bg-info">{{ act.type }}</span>
+                    </div>
+                    <small class="text-muted">
+                        {% if act.first_name %}{{ act.first_name }} {{ act.last_name }}{% endif %}
+                        {% if act.due_date %} | Scadenza: {{ act.due_date }}{% endif %}
+                    </small>
+                </div>
+                {% else %}
+                <div class="list-group-item text-muted">Nessuna attività in sospeso.</div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

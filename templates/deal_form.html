@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}{{ "Modifica" if deal else "Nuova" }} Trattativa{% endblock %}
+{% block content %}
+<h2>{{ "Modifica" if deal else "Nuova" }} Trattativa</h2>
+<form method="post" class="mt-3">
+    <div class="row g-3">
+        <div class="col-md-6">
+            <label class="form-label">Titolo *</label>
+            <input type="text" name="title" class="form-control" required value="{{ deal.title if deal else '' }}">
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Valore (&euro;)</label>
+            <input type="number" step="0.01" name="value" class="form-control" value="{{ deal.value if deal else '0' }}">
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Stato</label>
+            <select name="stage" class="form-select">
+                {% set stages = [("lead", "Lead"), ("qualified", "Qualificato"), ("proposal", "Proposta"), ("negotiation", "Negoziazione"), ("won", "Vinto"), ("lost", "Perso")] %}
+                {% for key, label in stages %}
+                <option value="{{ key }}" {% if deal and deal.stage == key %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">Contatto</label>
+            <select name="contact_id" class="form-select">
+                <option value="">— Nessuno —</option>
+                {% for ct in contacts %}
+                <option value="{{ ct.id }}" {% if deal and deal.contact_id == ct.id %}selected{% endif %}>{{ ct.first_name }} {{ ct.last_name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">Azienda</label>
+            <select name="company_id" class="form-select">
+                <option value="">— Nessuna —</option>
+                {% for c in companies %}
+                <option value="{{ c.id }}" {% if deal and deal.company_id == c.id %}selected{% endif %}>{{ c.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">Data Chiusura Prevista</label>
+            <input type="date" name="expected_close_date" class="form-control" value="{{ deal.expected_close_date if deal else '' }}">
+        </div>
+        <div class="col-12">
+            <label class="form-label">Note</label>
+            <textarea name="notes" class="form-control" rows="3">{{ deal.notes if deal else '' }}</textarea>
+        </div>
+    </div>
+    <div class="mt-3">
+        <button type="submit" class="btn btn-primary">Salva</button>
+        <a href="{{ url_for('deals_list') }}" class="btn btn-secondary">Annulla</a>
+    </div>
+</form>
+{% endblock %}

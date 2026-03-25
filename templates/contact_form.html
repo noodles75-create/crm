@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}{{ "Modifica" if contact else "Nuovo" }} Contatto{% endblock %}
+{% block content %}
+<h2>{{ "Modifica" if contact else "Nuovo" }} Contatto</h2>
+<form method="post" class="mt-3">
+    <div class="row g-3">
+        <div class="col-md-6">
+            <label class="form-label">Nome *</label>
+            <input type="text" name="first_name" class="form-control" required value="{{ contact.first_name if contact else '' }}">
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">Cognome *</label>
+            <input type="text" name="last_name" class="form-control" required value="{{ contact.last_name if contact else '' }}">
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">Email</label>
+            <input type="email" name="email" class="form-control" value="{{ contact.email if contact else '' }}">
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">Telefono</label>
+            <input type="text" name="phone" class="form-control" value="{{ contact.phone if contact else '' }}">
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">Ruolo</label>
+            <input type="text" name="role" class="form-control" value="{{ contact.role if contact else '' }}">
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">Azienda</label>
+            <select name="company_id" class="form-select">
+                <option value="">— Nessuna —</option>
+                {% for c in companies %}
+                <option value="{{ c.id }}" {% if contact and contact.company_id == c.id %}selected{% endif %}>{{ c.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-12">
+            <label class="form-label">Note</label>
+            <textarea name="notes" class="form-control" rows="3">{{ contact.notes if contact else '' }}</textarea>
+        </div>
+    </div>
+    <div class="mt-3">
+        <button type="submit" class="btn btn-primary">Salva</button>
+        <a href="{{ url_for('contacts_list') }}" class="btn btn-secondary">Annulla</a>
+    </div>
+</form>
+{% endblock %}

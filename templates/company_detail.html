@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}{{ company.name }}{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>{{ company.name }}</h2>
+    <div>
+        <a href="{{ url_for('company_edit', id=company.id) }}" class="btn btn-primary"><i class="bi bi-pencil"></i> Modifica</a>
+        <form method="post" action="{{ url_for('company_delete', id=company.id) }}" class="d-inline" onsubmit="return confirm('Eliminare questa azienda?')">
+            <button class="btn btn-danger"><i class="bi bi-trash"></i> Elimina</button>
+        </form>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-body">
+                <p><strong>Settore:</strong> {{ company.industry or "—" }}</p>
+                <p><strong>Sito Web:</strong> {{ company.website or "—" }}</p>
+                <p><strong>Email:</strong> {{ company.email or "—" }}</p>
+                <p><strong>Telefono:</strong> {{ company.phone or "—" }}</p>
+                <p><strong>Indirizzo:</strong> {{ company.address or "—" }}</p>
+                {% if company.notes %}<p><strong>Note:</strong> {{ company.notes }}</p>{% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <h4>Contatti <a href="{{ url_for('contact_new') }}" class="btn btn-sm btn-success">+ Aggiungi</a></h4>
+        <div class="list-group">
+            {% for ct in contacts %}
+            <a href="{{ url_for('contact_detail', id=ct.id) }}" class="list-group-item list-group-item-action">
+                {{ ct.first_name }} {{ ct.last_name }} <small class="text-muted">{{ ct.role or "" }}</small>
+            </a>
+            {% else %}
+            <div class="list-group-item text-muted">Nessun contatto associato.</div>
+            {% endfor %}
+        </div>
+    </div>
+    <div class="col-md-6">
+        <h4>Trattative <a href="{{ url_for('deal_new') }}" class="btn btn-sm btn-success">+ Aggiungi</a></h4>
+        <div class="list-group">
+            {% for d in deals %}
+            <a href="{{ url_for('deal_detail', id=d.id) }}" class="list-group-item list-group-item-action">
+                {{ d.title }} <span class="badge bg-secondary">{{ d.stage }}</span>
+                <small class="text-muted float-end">&euro; {{ "%.2f"|format(d.value) }}</small>
+            </a>
+            {% else %}
+            <div class="list-group-item text-muted">Nessuna trattativa associata.</div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

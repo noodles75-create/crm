@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Contatti{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Contatti</h2>
+    <a href="{{ url_for('contact_new') }}" class="btn btn-success"><i class="bi bi-plus-lg"></i> Nuovo Contatto</a>
+</div>
+<form class="mb-3" method="get">
+    <div class="input-group">
+        <input type="text" name="q" class="form-control" placeholder="Cerca contatti..." value="{{ q }}">
+        <button class="btn btn-outline-primary" type="submit"><i class="bi bi-search"></i></button>
+        {% if q %}<a href="{{ url_for('contacts_list') }}" class="btn btn-outline-secondary">Reset</a>{% endif %}
+    </div>
+</form>
+<div class="table-responsive">
+    <table class="table table-hover">
+        <thead class="table-light">
+            <tr><th>Nome</th><th>Email</th><th>Telefono</th><th>Ruolo</th><th>Azienda</th><th></th></tr>
+        </thead>
+        <tbody>
+            {% for ct in contacts %}
+            <tr>
+                <td><a href="{{ url_for('contact_detail', id=ct.id) }}">{{ ct.first_name }} {{ ct.last_name }}</a></td>
+                <td>{{ ct.email or "—" }}</td>
+                <td>{{ ct.phone or "—" }}</td>
+                <td>{{ ct.role or "—" }}</td>
+                <td>{{ ct.company_name or "—" }}</td>
+                <td>
+                    <a href="{{ url_for('contact_edit', id=ct.id) }}" class="btn btn-sm btn-outline-primary"><i class="bi bi-pencil"></i></a>
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="6" class="text-muted text-center">Nessun contatto trovato.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

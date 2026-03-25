@@ -1,0 +1,30 @@
+body {
+    background-color: #f5f6fa;
+}
+
+.card {
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    margin-bottom: 1rem;
+}
+
+.card-header {
+    font-weight: 600;
+}
+
+.table a {
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.list-group-item a {
+    text-decoration: none;
+}
+
+.navbar-brand {
+    font-size: 1.3rem;
+}
+
+.badge {
+    font-weight: 500;
+}

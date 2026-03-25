@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Attività{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Attività</h2>
+    <a href="{{ url_for('activity_new') }}" class="btn btn-success"><i class="bi bi-plus-lg"></i> Nuova Attività</a>
+</div>
+
+<div class="mb-3">
+    <a href="{{ url_for('activities_list', show='pending') }}" class="btn btn-sm {{ 'btn-primary' if show == 'pending' else 'btn-outline-primary' }}">In Sospeso</a>
+    <a href="{{ url_for('activities_list', show='all') }}" class="btn btn-sm {{ 'btn-primary' if show == 'all' else 'btn-outline-primary' }}">Tutte</a>
+</div>
+
+<div class="list-group">
+    {% for a in activities %}
+    <div class="list-group-item d-flex justify-content-between align-items-center">
+        <div>
+            <span class="{{ 'text-decoration-line-through text-muted' if a.completed }}">
+                <span class="badge bg-info me-1">{{ a.type }}</span>
+                <strong>{{ a.subject }}</strong>
+            </span>
+            <br>
+            <small class="text-muted">
+                {% if a.first_name %}{{ a.first_name }} {{ a.last_name }}{% endif %}
+                {% if a.deal_title %} | {{ a.deal_title }}{% endif %}
+                {% if a.due_date %} | Scadenza: {{ a.due_date }}{% endif %}
+            </small>
+        </div>
+        <div class="d-flex gap-1">
+            <form method="post" action="{{ url_for('activity_toggle', id=a.id) }}">
+                <button class="btn btn-sm {{ 'btn-outline-success' if not a.completed else 'btn-outline-secondary' }}">
+                    <i class="bi bi-{{ 'check-lg' if not a.completed else 'arrow-counterclockwise' }}"></i>
+                </button>
+            </form>
+            <form method="post" action="{{ url_for('activity_delete', id=a.id) }}" onsubmit="return confirm('Eliminare?')">
+                <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+            </form>
+        </div>
+    </div>
+    {% else %}
+    <div class="list-group-item text-muted text-center">Nessuna attività trovata.</div>
+    {% endfor %}
+</div>
+{% endblock %}

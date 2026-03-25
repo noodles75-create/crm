@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}{{ contact.first_name }} {{ contact.last_name }}{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>{{ contact.first_name }} {{ contact.last_name }}</h2>
+    <div>
+        <a href="{{ url_for('contact_edit', id=contact.id) }}" class="btn btn-primary"><i class="bi bi-pencil"></i> Modifica</a>
+        <form method="post" action="{{ url_for('contact_delete', id=contact.id) }}" class="d-inline" onsubmit="return confirm('Eliminare questo contatto?')">
+            <button class="btn btn-danger"><i class="bi bi-trash"></i> Elimina</button>
+        </form>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-body">
+                <p><strong>Email:</strong> {{ contact.email or "—" }}</p>
+                <p><strong>Telefono:</strong> {{ contact.phone or "—" }}</p>
+                <p><strong>Ruolo:</strong> {{ contact.role or "—" }}</p>
+                <p><strong>Azienda:</strong> {% if contact.company_name %}<a href="{{ url_for('company_detail', id=contact.company_id) }}">{{ contact.company_name }}</a>{% else %}—{% endif %}</p>
+                {% if contact.notes %}<p><strong>Note:</strong> {{ contact.notes }}</p>{% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <h4>Trattative</h4>
+        <div class="list-group">
+            {% for d in deals %}
+            <a href="{{ url_for('deal_detail', id=d.id) }}" class="list-group-item list-group-item-action">
+                {{ d.title }} <span class="badge bg-secondary">{{ d.stage }}</span>
+                <small class="text-muted float-end">&euro; {{ "%.2f"|format(d.value) }}</small>
+            </a>
+            {% else %}
+            <div class="list-group-item text-muted">Nessuna trattativa.</div>
+            {% endfor %}
+        </div>
+    </div>
+    <div class="col-md-6">
+        <h4>Attività</h4>
+        <div class="list-group">
+            {% for a in activities %}
+            <div class="list-group-item d-flex justify-content-between">
+                <span class="{{ 'text-decoration-line-through text-muted' if a.completed }}">{{ a.subject }}</span>
+                <span class="badge bg-info">{{ a.type }}</span>
+            </div>
+            {% else %}
+            <div class="list-group-item text-muted">Nessuna attività.</div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}
